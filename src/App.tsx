@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { QaBoard } from "./features/qa/QaBoard";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -25,7 +25,7 @@ function ensureVoterId(): string {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [mode, setMode] = useState<Mode>(() => {
     const raw = readString(STORAGE.mode, "audience");
     return raw === "presenter" ? "presenter" : "audience";
